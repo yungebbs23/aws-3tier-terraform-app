@@ -1,0 +1,7 @@
+bucket       = "<project>-state-<account-id>"
+key          = "<project>/dev/terraform.tfstate"
+region       = "<region>"
+encrypt      = true
+use_lockfile = true
+s3 native statelocking and encryption
+each environment gets its own state file in the same bucket

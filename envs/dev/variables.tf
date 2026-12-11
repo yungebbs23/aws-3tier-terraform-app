@@ -1,0 +1,40 @@
+variable "aws_region" {
+    description = "The AWS region to deploy resources in(must match aws project region)"
+    type        = string
+}
+
+variable "project_name" {
+    description = "Short project name, used in resource names"
+    type        = string
+    
+    
+    validation {
+        condition     = can(regex("^[a-z0-9-]{3,20}$", var.project_name))
+        error_message = "Use 3-20 lowercase letters, numbers or hyphens."
+    }
+}
+
+variable "environment" {
+    description = "The environment name "
+    type        = string
+
+    validation {
+        condition     = contains(["dev", "staging", "prod"], var.environment)
+        error_message = "Environment must be dev,staging or prod."
+    }
+}
+
+variable "vpc_cidr" {
+    description = "The CIDR block for the VPC"
+    type        = string
+}
+
+variable "public_subnet_cidrs" {
+    description = "The CIDR block for the public subnet"
+    type        = list(string)
+}
+
+variable "private_subnet_cidrs" {
+    description = "The CIDR block for the private subnet"
+    type        = list(string)
+}
