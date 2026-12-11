@@ -1,0 +1,19 @@
+output "vpc_id" {
+  description = "The ID of the dev VPC created"
+  value       = module.network.vpc_id
+}
+
+output "availability_zones" {
+  description = "The availability zones in use"
+  value       = module.network.availability_zones
+}
+
+output "public_subnet_ids" {
+  description = "The IDs of the public subnets"
+  value       = module.network.public_subnet_ids
+}
+
+output "private_subnet_ids" {
+  description = "The IDs of the private subnets"
+  value       = module.network.private_subnet_ids
+}
