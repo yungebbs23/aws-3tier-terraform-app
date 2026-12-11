@@ -25,3 +25,17 @@ output "public_route_table_id" {
   description = "The IDs of the public route tables"
   value       = aws_route_table.public.id
 }
+output "nat_gateway_ids" {
+  description = "The IDs of the NAT Gateways"
+  value       = [for nat in aws_nat_gateway.this : nat.id]
+}
+
+output "nat_public_ips" {
+  description = "The public IPs of the NAT Gateways (allows outbound traffic)"
+  value       = [for nat in aws_nat_gateway.this : nat.public_ip]
+}
+
+output "private_route_table_ids" {
+  description = "The IDs of the private route tables"
+  value       = [for rt in aws_route_table.private : rt.id]
+}

@@ -17,3 +17,8 @@ output "private_subnet_ids" {
   description = "The IDs of the private subnets"
   value       = module.network.private_subnet_ids
 }
+
+output "nat_public_ips" {
+  description = "The public IPs of the NAT Gateways (allows outbound traffic)"
+  value       = module.network.nat_public_ips
+}
