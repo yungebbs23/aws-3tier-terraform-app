@@ -38,3 +38,15 @@ variable "private_subnet_cidrs" {
     description = "The CIDR block for the private subnet"
     type        = list(string)
 }
+
+variable "enable_nat_gateway" {
+    description = "Create a NAT Gateway so private subnets can access the internet"
+    type        = bool
+    default     = true
+}
+
+variable "single_nat_gateway" {
+    description = "true = one shared NAT gateway (cheaper, for dev); false = one per AZ (resilient, for prod)"
+    type        = bool
+    default     = true
+}
