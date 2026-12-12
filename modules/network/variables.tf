@@ -45,7 +45,9 @@ variable "enable_nat_gateway" {
 }
 
 variable "single_nat_gateway" {
-description = "true = one shared NAT gateway (cheaper, for dev); false = one per AZ (resilient, for prod)"
+  description = "true = one shared NAT gateway (cheaper, for dev); false = one per AZ (resilient, for prod)"
   type        = bool
   default     = true
 }
+
+
