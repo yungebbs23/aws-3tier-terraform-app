@@ -22,3 +22,12 @@ output "nat_public_ips" {
   description = "The public IPs of the NAT Gateways (allows outbound traffic)"
   value       = module.network.nat_public_ips
 }
+
+output "security_group_ids" {
+  description = "Security group IDs by tier"
+  value = {
+    alb = module.security.alb_sg_id
+    app = module.security.app_sg_id
+    db  = module.security.db_sg_id
+  }
+}
