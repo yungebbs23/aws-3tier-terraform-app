@@ -28,7 +28,11 @@ envs/dev/         dev environment that uses the modules
 - There's a toggle for one NAT gateway (cheaper, for dev) or one per AZ (for prod). I can also turn NAT off completely when I don't need it.
 - Security groups reference each other instead of IP ranges. The database only accepts traffic from the app security group, and the app only accepts traffic from the load balancer.
 - No SSH. I'm planning to use SSM Session Manager to get onto instances.
-- No long-lived access keys. I log in with `aws login`, which gives temporary credentials.
+- No long-lived access keys. I log in with `aws login`, which gives temporary credentials
+- IAM role and instance profile for SSM, launch template, ASG across 2 AZs
+- Latest Amazon Linux 2023 AMI looked up from the public SSM parameter
+- IMDSv2 required, encrypted gp3 root volume, no SSH or key pairs
+- `common_tags` local shared between the provider and modules, since default_tags don't reach ASG instances.
 
 ## Running it
 
@@ -48,11 +52,6 @@ terraform apply
 ```
 
 I run `terraform destroy` at the end of each session to keep costs down.
-
-- New `modules/compute`: IAM role and instance profile for SSM, launch template, ASG across 2 AZs
-- Latest Amazon Linux 2023 AMI looked up from the public SSM parameter
-- IMDSv2 required, encrypted gp3 root volume, no SSH or key pairs
-- `common_tags` local shared between the provider and modules, since default_tags don't reach ASG instances
 
 ## Testing
 - Connected through Session Manager; `curl localhost` returns the page
