@@ -31,3 +31,9 @@ output "security_group_ids" {
     db  = module.security.db_sg_id
   }
 }
+
+output "asg_name" {
+  description = "Name of the app Auto Scaling Group"
+  value =  module.compute.asg_name
+  
+}

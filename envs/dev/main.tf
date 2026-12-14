@@ -1,5 +1,14 @@
 locals {
   name_prefix = "${var.project_name}-${var.environment}"
+
+#Defined once, used by the provider and passed to moules,
+# Default_Tags dont reach instances launched by an ASG.
+  common_tags = {
+    Project = var.project_name
+    Environment = var.environment
+    ManagedBy = "terraform"
+    Repository = "aws-3tier-terraform-app"
+  }
 }
 
 module "network" {
@@ -19,4 +28,18 @@ module "security" {
   vpc_id      = module.network.vpc_id #Passes network modules output into security model
   app_port    = var.app_port
   db_port     = var.db_port
+}
+
+module "compute" {
+  source = "../../modules/compute"
+  
+  name_prefix = local.name_prefix
+  environment = var.environment
+  private_subnet_ids = module.network.private_subnet_ids
+  app_sg_id = module.security.app_sg_id
+  instance_type = var.instance_type
+  min_size = var.asg_min_size
+  max_size = var.asg_max_size
+  desired_capacity = var.asg_desired_capacity
+  tags = local.common_tags
 }

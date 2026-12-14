@@ -12,3 +12,9 @@ single_nat_gateway = true
 
 app_port = 80
 db_port = 3306 #MySQL
+
+
+instance_type = "t3.micro"
+asg_max_size = 3
+asg_min_size = 1
+asg_desired_capacity = 2 #One per AZ
