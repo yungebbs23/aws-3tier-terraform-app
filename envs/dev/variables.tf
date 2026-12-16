@@ -63,21 +63,21 @@ variable "db_port" {
 
 variable "instance_type" {
   description = "EC2 instance type for app serveres"
-  type = string  
+  type        = string
 }
 
 variable "asg_min_size" {
   description = "Minimum app instances"
-  type = number
+  type        = number
 }
 
 variable "asg_max_size" {
   description = "Maximum app instances"
-  type = number
+  type        = number
 }
 
 variable "asg_desired_capacity" {
   description = "Normal number of app instances"
-  type = number
-  
+  type        = number
+
 }

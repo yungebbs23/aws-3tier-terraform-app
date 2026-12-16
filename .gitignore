@@ -42,4 +42,10 @@ terraform.rc
 # Optional: ignore plan files saved before destroying Terraform configuration
 # Uncomment the line below if you want to ignore planout files.
 
+#Backend config contains account-specific values
+backend.hcl
+
+# macOS
+.DS_Store
+
 # planout

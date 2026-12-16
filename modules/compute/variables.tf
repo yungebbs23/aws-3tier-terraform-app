@@ -51,3 +51,10 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "target_group_arns" {
+  description = "Load balancer target groups to register instancs with(empty = no load balancer )"
+  type        = list(string)
+  default     = []
+}
+
