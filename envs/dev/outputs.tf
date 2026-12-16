@@ -34,6 +34,11 @@ output "security_group_ids" {
 
 output "asg_name" {
   description = "Name of the app Auto Scaling Group"
-  value =  module.compute.asg_name
-  
+  value       = module.compute.asg_name
+
+}
+
+output "app_url" {
+  description = "Open this in your browser"
+  value       = "http://${module.alb.alb_dns_name}"
 }
