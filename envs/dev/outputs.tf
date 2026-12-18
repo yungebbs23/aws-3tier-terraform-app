@@ -42,3 +42,15 @@ output "app_url" {
   description = "Open this in your browser"
   value       = "http://${module.alb.alb_dns_name}"
 }
+
+output "db_address" {
+  description = "Daatabase hostname (reachable only from app servers)"
+  value       = module.database.db_address
+
+}
+
+output "db_secret_arn" {
+  description = "Where the database credentials are stored"
+  value       = module.database.db_secret_arn
+
+}

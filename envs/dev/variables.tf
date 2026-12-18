@@ -81,3 +81,15 @@ variable "asg_desired_capacity" {
   type        = number
 
 }
+
+variable "db_instance_class" {
+  description = "RDS instance size"
+  type        = string
+
+}
+
+variable "db_multi_az" {
+  description = "Run a standby database in a second AZ"
+  type        = bool
+
+}
