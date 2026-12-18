@@ -38,11 +38,9 @@ module "database" {
   db_sg_id           = module.security.db_sg_id
   instance_class     = var.db_instance_class
   multi_az           = var.db_multi_az
-
-
-  #Dev only, Allow quick tear down. Prod keep safe module defaults
-  deletion_protection = false
-  skip_final_snapshot = true
+  deletion_protection = var.db_deletion_protection
+  skip_final_snapshot = var.db_skip_final_snapshot
+  backup_retention_days = var.db_backup_retention_days
 
   tags = local.common_tags
 }

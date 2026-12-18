@@ -49,3 +49,7 @@ backend.hcl
 .DS_Store
 
 # planout
+
+
+#Saved plan files
+*.tfplan
