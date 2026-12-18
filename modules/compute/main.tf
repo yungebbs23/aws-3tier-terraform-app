@@ -15,6 +15,32 @@ data "aws_iam_policy_document" "ec2_assume_role" {
   }
 }
 
+data "aws_iam_policy_document" "read_db_secret" {
+  count = var.enable_db_access ? 1 : 0
+  statement {
+    actions   = ["secretsmanager:GetSecretValue"]
+    resources = [var.db_secret_arn]
+  }
+}
+
+resource "aws_iam_role_policy" "read_db_secret" {
+  count = var.enable_db_access ? 1 : 0
+
+  name   = "read-db-secret"
+  role   = aws_iam_role.app.id
+  policy = data.aws_iam_policy_document.read_db_secret[0].json
+
+}
+
+#First Launch can fail with this pause.
+resource "time_sleep" "wait_for_iam" {
+  depends_on = [
+    aws_iam_instance_profile.app,
+    aws_iam_role_policy_attachment.ssm,
+    aws_iam_role_policy.read_db_secret,
+  ]
+  create_duration = "20s"
+}
 resource "aws_iam_role" "app" {
   name               = "${var.name_prefix}-app-"
   assume_role_policy = data.aws_iam_policy_document.ec2_assume_role.json
@@ -118,5 +144,6 @@ resource "aws_autoscaling_group" "app" {
     value               = "${var.name_prefix}-app-asg"
     propagate_at_launch = false #instances get their tags from the launch template
   }
+  depends_on = [ time_sleep.wait_for_iam ]
 }
 

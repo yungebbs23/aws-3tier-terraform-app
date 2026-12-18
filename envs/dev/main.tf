@@ -30,6 +30,22 @@ module "security" {
   db_port     = var.db_port
 }
 
+module "database" {
+  source = "../../modules/database"
+
+  name_prefix        = local.name_prefix
+  private_subnet_ids = module.network.private_subnet_ids
+  db_sg_id           = module.security.db_sg_id
+  instance_class     = var.db_instance_class
+  multi_az           = var.db_multi_az
+
+
+  #Dev only, Allow quick tear down. Prod keep safe module defaults
+  deletion_protection = false
+  skip_final_snapshot = true
+
+  tags = local.common_tags
+}
 module "alb" {
   source = "../../modules/alb"
 
@@ -51,7 +67,8 @@ module "compute" {
   min_size           = var.asg_min_size
   max_size           = var.asg_max_size
   desired_capacity   = var.asg_desired_capacity
-
-  target_group_arns = [module.alb.target_group_arn]
-  tags              = local.common_tags
+  enable_db_access = true
+  db_secret_arn      = module.database.db_secret_arn
+  target_group_arns  = [module.alb.target_group_arn]
+  tags               = local.common_tags
 }

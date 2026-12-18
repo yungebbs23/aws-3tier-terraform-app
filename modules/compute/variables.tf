@@ -58,3 +58,15 @@ variable "target_group_arns" {
   default     = []
 }
 
+variable "db_secret_arn" {
+  description = "Secret Manager ARN the app may read (null = no database access)"
+  type        = string
+  default     = "null"
+}
+
+variable "enable_db_access" {
+    description = "Give the app role permission to read the database secret"
+    type = bool
+    default = false
+  
+}
