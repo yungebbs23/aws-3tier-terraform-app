@@ -3,11 +3,22 @@ name: Terraform
 on:
   pull_request:
     branches: [main]
-    paths: ["envs/**", "modules/**", ".github/workflows/terraform.yml"]
+    paths:
+      - "envs/**"
+      - "modules/**"
+      - "bootstrap/**"
+      - ".github/workflows/terraform.yml"
+      - ".checkov.yaml"
+      - ".tflint.hcl"
   push:
     branches: [main]
-    paths: ["envs/**", "modules/**", ".github/workflows/terraform.yml"]
-
+    paths:
+      - "envs/**"
+      - "modules/**"
+      - "bootstrap/**"
+      - ".github/workflows/terraform.yml"
+      - ".checkov.yaml"
+      - ".tflint.hcl"
 # id-token: write lets the job request an OIDC token from GitHub
 permissions:
   id-token: write
@@ -19,6 +30,29 @@ env:
   TF_IN_AUTOMATION: "true"
 
 jobs:
+    # ---------------------------------------------------------------------------
+  # Pull requests: lint and security scan (no AWS access needed)
+  # ---------------------------------------------------------------------------
+  scan:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: terraform-linters/setup-tflint@v4
+
+      - name: TFLint
+        env:
+          GITHUB_TOKEN: ${{ github.token }} # avoids rate limits when downloading plugins
+        run: |
+          tflint --init
+          tflint --recursive --format compact
+
+      - name: Checkov security scan
+        uses: bridgecrewio/checkov-action@v12
+        with:
+          directory: .
+          config_file: .checkov.yaml
   # ---------------------------------------------------------------------------
   # Pull requests: check and plan BOTH environments with the read-only role
   # ---------------------------------------------------------------------------

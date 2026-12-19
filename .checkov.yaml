@@ -1,0 +1,30 @@
+# Checkov config. Every skipped check is a reviewed, documented decision.
+framework:
+  - terraform
+compact: true
+quiet: true
+skip-check:
+  # Network: VPC flow logs cost money; production enhancement
+  - CKV2_AWS_11
+  # ALB: no domain/certificate yet, so HTTP only. HTTPS with ACM is a production enhancement
+  - CKV_AWS_260
+  - CKV_AWS_2
+  - CKV_AWS_103
+  # ALB: access logs and WAF cost money; production enhancements
+  - CKV_AWS_91
+  - CKV2_AWS_28
+  # ALB: dev is torn down every session
+  - CKV_AWS_150
+  # RDS: monitoring and log exports cost money; production enhancements
+  - CKV_AWS_118
+  - CKV_AWS_353
+  - CKV_AWS_129
+  # RDS: Multi-AZ and deletion protection are set per environment (on in prod)
+  - CKV_AWS_157
+  - CKV_AWS_293
+  # State bucket: small single-user bucket; already versioned, encrypted and private
+  - CKV_AWS_18
+  - CKV_AWS_144
+  - CKV_AWS_145
+  - CKV2_AWS_61
+  - CKV2_AWS_62
