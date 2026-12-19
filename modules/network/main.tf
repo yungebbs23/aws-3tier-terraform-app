@@ -1,5 +1,6 @@
 #Look Up AZs at plan, also filter out local zones
 data "aws_availability_zones" "available" {
+  # checkov:skip=CKV_AWS_394:Only the first Nzones are used via slice(), so a newly added, az does not change which zone is selected
   state = "available"
   filter {
     name   = "opt-in-status"
