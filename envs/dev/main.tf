@@ -33,13 +33,13 @@ module "security" {
 module "database" {
   source = "../../modules/database"
 
-  name_prefix        = local.name_prefix
-  private_subnet_ids = module.network.private_subnet_ids
-  db_sg_id           = module.security.db_sg_id
-  instance_class     = var.db_instance_class
-  multi_az           = var.db_multi_az
-  deletion_protection = var.db_deletion_protection
-  skip_final_snapshot = var.db_skip_final_snapshot
+  name_prefix           = local.name_prefix
+  private_subnet_ids    = module.network.private_subnet_ids
+  db_sg_id              = module.security.db_sg_id
+  instance_class        = var.db_instance_class
+  multi_az              = var.db_multi_az
+  deletion_protection   = var.db_deletion_protection
+  skip_final_snapshot   = var.db_skip_final_snapshot
   backup_retention_days = var.db_backup_retention_days
 
   tags = local.common_tags
@@ -65,7 +65,7 @@ module "compute" {
   min_size           = var.asg_min_size
   max_size           = var.asg_max_size
   desired_capacity   = var.asg_desired_capacity
-  enable_db_access = true
+  enable_db_access   = true
   db_secret_arn      = module.database.db_secret_arn
   target_group_arns  = [module.alb.target_group_arn]
   tags               = local.common_tags

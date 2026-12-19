@@ -27,3 +27,11 @@ variable "alert_email" {
   description = "Email address to send budget alerts to"
   type        = string
 }
+
+variable "github_repo" {
+  description = "Github repository allowed to deploy, as owner"
+  type        = string
+  default     = "yungebbs/aws-3tier-terraform-app"
+
+}
+
