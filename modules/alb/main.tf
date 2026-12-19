@@ -2,6 +2,7 @@
 #------------------------------------------------------
 
 resource "aws_lb" "this" {
+  #checkov:skip=CKV2_AWS_20:No domain or ACM certificate yet, there is no HTTP Listner to redirect to. Production enhancemnt.
   name               = "${var.name_prefix}-alb"
   load_balancer_type = "application"
   internal           = false #internet-facing
@@ -18,6 +19,7 @@ resource "aws_lb" "this" {
 
 #Target Group: The set of app instances the ALB sends traffic to 
 resource "aws_lb_target_group" "app" {
+  # checkov:skip=CKV_AWS_378:Traffic from the ALB to instances stays inside the VPC, between private secruity groups. TLS would terminate at the ALB once HTTPS is added.
   name        = "${var.name_prefix}-tg"
   port        = var.app_port
   protocol    = "HTTP"
