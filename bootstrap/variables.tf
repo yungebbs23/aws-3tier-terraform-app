@@ -31,7 +31,7 @@ variable "alert_email" {
 variable "github_repo" {
   description = "Github repository allowed to deploy, as owner"
   type        = string
-  default     = "yungebbs/aws-3tier-terraform-app"
+  default     = "yungebbs23/aws-3tier-terraform-app"
 
 }
 
