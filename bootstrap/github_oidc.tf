@@ -95,6 +95,7 @@ resource "aws_iam_role" "github_apply" {
 #Broad on purpose, terraform creates the IAM roles, VPCs, RDS and etc.
 #Production would narrow this with a scoped policy or a permissions boundary.
 resource "aws_iam_role_policy_attachment" "github_apply_admin" {
+  #checkov:skip=CKV_AWS_274:Terraform apply role must create IAM, VPC and RDS roles. Production would use a scoped policy for permissions boundary.
   role       = aws_iam_role.github_apply.name
   policy_arn = "arn:aws:iam::aws:policy/AdministratorAccess"
 }

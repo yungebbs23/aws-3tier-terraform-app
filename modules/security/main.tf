@@ -1,5 +1,6 @@
 #Security groups(empty shells, rules are defined seperately below)
 resource "aws_security_group" "alb" {
+  # checkov:skip=CKV2_AWS_5:Attached in other modules (alb, compute, database) via outputs; Checkov scans modules in isolation and cannot see this.
   name        = "${var.name_prefix}-alb-sg"
   description = "Application load Balancer: HTTP from the internet"
   vpc_id      = var.vpc_id
@@ -10,6 +11,7 @@ resource "aws_security_group" "alb" {
 }
 
 resource "aws_security_group" "app" {
+  # checkov:skip=CKV2_AWS_5:Attached in other modules (alb, compute, database) via outputs; Checkov scans modules in isolation and cannot see this.
   name        = "${var.name_prefix}-app-sg"
   description = "Application: traffic from the alb only"
   vpc_id      = var.vpc_id
@@ -20,6 +22,7 @@ resource "aws_security_group" "app" {
 }
 
 resource "aws_security_group" "db" {
+  # checkov:skip=CKV2_AWS_5:Attached in other modules (alb, compute, database) via outputs; Checkov scans modules in isolation and cannot see this.
   name        = "${var.name_prefix}-db-sg"
   description = "Database: traffic from the app only"
   vpc_id      = var.vpc_id

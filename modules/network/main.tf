@@ -1,5 +1,6 @@
 #Look Up AZs at plan, also filter out local zones
 data "aws_availability_zones" "available" {
+  # checkov:skip=CKV_AWS_394:Only the first Nzones are used via slice(), so a newly added, az does not change which zone is selected
   state = "available"
   filter {
     name   = "opt-in-status"
@@ -57,7 +58,7 @@ resource "aws_subnet" "public" {
   vpc_id                  = aws_vpc.this.id
   cidr_block              = each.value
   availability_zone       = each.key
-  map_public_ip_on_launch = true
+  map_public_ip_on_launch = false
 
   tags = merge(var.tags, {
     Name = "${var.name_prefix}-public-${each.key}"
