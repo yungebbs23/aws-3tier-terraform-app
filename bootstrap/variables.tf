@@ -29,9 +29,9 @@ variable "alert_email" {
 }
 
 variable "github_repo" {
-  description = "Github repository allowed to deploy, as owner"
+  description = "Github repository allowed to deploy, as owner  format: owner@owner-i/repo@repo-id" 
   type        = string
-  default     = "yungebbs23/aws-3tier-terraform-app"
+  default     = "yungebbs23@75924353/aws-3tier-terraform-app@1487710113"
 
 }
 
