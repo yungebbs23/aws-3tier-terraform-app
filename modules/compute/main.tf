@@ -144,6 +144,6 @@ resource "aws_autoscaling_group" "app" {
     value               = "${var.name_prefix}-app-asg"
     propagate_at_launch = false #instances get their tags from the launch template
   }
-  depends_on = [ time_sleep.wait_for_iam ]
+  depends_on = [time_sleep.wait_for_iam]
 }
 

@@ -84,29 +84,29 @@ variable "asg_desired_capacity" {
 
 variable "db_deletion_protection" {
   description = "Block deletion of the database"
-  type = bool
-  
+  type        = bool
+
 }
 
 variable "db_skip_final_snapshot" {
   description = "Skip the final snapshot when the database is deleted "
-  type = bool
-  
+  type        = bool
+
 }
 
 variable "db_backup_retention_days" {
   description = "Days of automated database backups"
-  type = number
-  
+  type        = number
+
 }
 
 variable "db_instance_class" {
   description = "RDS instance size "
-  type = string
-  
+  type        = string
+
 }
 variable "db_multi_az" {
   description = "Run a standby database in a second AZ"
-  type = bool
-  
+  type        = bool
+
 }

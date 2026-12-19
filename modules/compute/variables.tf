@@ -65,8 +65,8 @@ variable "db_secret_arn" {
 }
 
 variable "enable_db_access" {
-    description = "Give the app role permission to read the database secret"
-    type = bool
-    default = false
-  
+  description = "Give the app role permission to read the database secret"
+  type        = bool
+  default     = false
+
 }
